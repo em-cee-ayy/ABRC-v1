@@ -1,0 +1,51 @@
+Here is a complete, detailed breakdown of the entire application, every page/tab, every interactive element, and what the user is able to do within each section based on the current build state:
+1. The Global Application Shell (Persistent UI)
+No matter which tab you are on, the application is wrapped in a consistent structural shell.
+	•	Top Navigation Tab Bar: A dark, high-contrast row of three primary buttons that allow the user to switch between the application's core views: 01. component library system, 02. cross-platform templates, and 03. cerebral neuro-lab. The currently active tab is highlighted with a bold dark background.
+	•	Active Metric Indicator: Located in the top right corner of the navigation bar, this pill-shaped indicator displays active metric: cognitive match score active as a persistent status.
+	•	Dynamic Info Gating Banner: A bright green/yellow dismissible banner appearing directly beneath the navigation. It informs the user that the live portfolio exists elsewhere on Framer, and clarifies that this specific environment is a "sandbox" dedicated solely to rendering the structural components and lab testing. Users can click [ dismiss ] to remove this banner from their screen.
+	•	Global Legal Footer: Anchored to the bottom of the page is a footer containing the copyright branding (anti brain rot club design labs · all system rules reserved · 2026) and a row of six colored dots showcasing the brand's core color palette. (Per your request, the "brain-growth score" has been successfully scrubbed from this area).
+
+2. Tab 01: Component Library System
+This section functions as an interactive, simulated "Figma spec flat lay" where users can browse, inspect, and copy the core design tokens of the ABRC brand.
+	•	Interactive Viewport Controls: In the header of the artboard, users can click the + and - buttons to literally zoom in and zoom out of the canvas, or click fit to reset the scale.
+	•	Inspect Mode Toggle: A button that toggles enable dev inspect pins on or off. When enabled, structural spec annotations (like the 2400x1600px width and padding specs) overlay the artboard, mimicking a developer handoff tool.
+	•	Right-Side Properties Inspector Panel: Whenever a user clicks on one of the specific "Rows" in the canvas, this right sidebar updates dynamically. It shows:
+	◦	The name of the selected frame row.
+	◦	A CSS code snippet containing the exact styling rules for that component.
+	◦	A copy css button that copies the code snippet directly to the user's clipboard.
+	◦	A Neuroscience Audit box that explains the psychological rationale behind the design (e.g., why Cream is used to limit pupillary dilation).
+	•	The Component Rows (The Canvas Data):
+	◦	ROW-1: COLOR TOKENS: A grid of 6 color swatches (Cream, Yellow, Terracotta, Lime, Plum, Sky). User action: The user can hover over any color swatch to reveal a dark overlay, and click the copy hex button to instantly copy the exact color code to their clipboard.
+	◦	ROW-2: TYPE SCALE: Documents the typography hierarchy (Display Headline, H1, H2, H3, Body Standard, Caption) using the brand's specific fonts, noting weight, sizing, and usage rules.
+	◦	ROW-3: BUTTONS: Displays 3 structural button variants: Primary (Yellow), Secondary (Terracotta), and Ghost (Plum outline). The Primary button features a simulated static hover state block to demonstrate visual interactions.
+	◦	ROW-4: CONTENT PILLARS: A horizontal row of 5 styled pillar cards (designed according to Miller's Law limits).
+	◦	ROW-5: MASCOT SYSTEM: Displays 5 structural data cards documenting the different emotional expressions of the mascot system (thumbs up, thinking, excited, depleted, learning) and their intended use cases. (Per your request, all actual brain graphics have been scrubbed from these cards).
+	◦	ROW-6: UI COMPONENTS: A composite UI block section demonstrating ready-made templates. User action: Users can interact with a "brain restoration load" range slider, sliding it back and forth to change the percentage. It also displays a standard tag system, a stylized quote block, an alert tip, and a clickable mock navigation tab bar.
+
+3. Tab 02: Cross-Platform Templates
+This section is a sandbox that demonstrates how the design system scales and adapts across different form factors and social platforms without losing its identity.
+	•	Aspect Ratio Toggle (Left Sidebar): Users can click to toggle the dimensions of the preview window on the right:
+	◦	4:5 (Portrait): Simulates an Instagram carousel format.
+	◦	1:1 (Square): Simulates a LinkedIn feed post format.
+	◦	16:9 (Widescreen): Simulates a desktop web landing page.
+	•	Headline Override (Left Sidebar): A text input field. User action: Users can type a custom headline here, and the text will immediately update and render live across all of the mockups on the right side of the screen.
+	•	Content Pillar Anchor (Left Sidebar): A dropdown menu. User action: Users can select which of the 5 content pillars is active. Selecting a different pillar automatically updates the category tags and colors rendered inside the mockups.
+	•	(Per your request, the Mascot Expression Anchor tool has been completely removed from the sidebar).
+	•	The Render Viewport (Right Screen):
+	◦	Instagram View: Renders 3 carousel slides side-by-side with varying color combinations and typography layouts.
+	◦	LinkedIn View: Renders a single square card designed for feeds, featuring an issue statement in the center and a distinct call-to-action block at the bottom.
+	◦	Web View: Renders a massive desktop landing page hero layout, complete with a top navigation bar, a split-screen typography block, and adjacent feature cards.
+	◦	(Per your request, all brain graphics and illustrations have been entirely stripped from all of these mockups).
+
+4. Tab 03: Cerebral Neuro-Lab
+This section is an interactive testing ground where the user can validate UI designs against cognitive psychology principles. The left sidebar allows the user to switch between three distinct "lab" experiments:
+	•	Lab 1: Von Restorff Gate (Isolation Test)
+	◦	Concept: Tests how differing stimuli stand out from the crowd (the isolation effect).
+	◦	User action: Users can drag a simulated distraction cards slider back and forth (from 4 up to 32). As they drag, the grid below populates with gray "mindless rot" boxes. Placed precisely in the middle of this grid is a single bright yellow 🔥 action button with a pulsing red indicator. (Per your request, the bouncy animation on this button was removed so it stays perfectly within its constraints).
+	•	Lab 2: Miller's Law Limits (Working Memory Recall)
+	◦	Concept: Tests the psychological rule that the human brain can only hold 7 ± 2 units of data at once.
+	◦	User action: Users engage in a timed memory test. They are given a few seconds (tracked by a decreasing red progress bar) to memorize a grid of 5 core content pillars. When the timer runs out, the screen switches to a "Quiz Stage." The user is presented with a randomized grid of terms mixed with fake choices (like "Crypto Trading" or "Ad Optimization"), and they must click the correct 5 pillars from memory to generate a score.
+	•	Lab 3: Visual Arousal Hz (Spectral Pupillary Stress Simulator)
+	◦	Concept: Explores how different RGB light wavelengths affect pupillary dilation and visual fatigue.
+	◦	User action: The viewport displays a massive, interactive grid of hundreds of colored dots representing the brand palette. The user can hover their mouse over the grid. As the cursor moves, a floating "retinal scanner" tooltip follows it perfectly, dynamically calculating and displaying the current "cortical spike" (a visual arousal percentage) alongside the exact HEX code of the color currently being hovered over.

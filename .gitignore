@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# editor
+.vscode/
+.idea/
+
+# node (none yet, but reserved for the future standalone build)
+node_modules/
+dist/

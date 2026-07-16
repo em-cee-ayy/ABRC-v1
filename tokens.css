@@ -1,0 +1,158 @@
+/* ============================================================
+   ABRC — design tokens (the single source of truth)
+   constitution: tokens as CSS variables in one tokens.css;
+   components consume vars only. no external font CDNs (self-host).
+   ============================================================ */
+
+/* ---- self-hosted fonts (Google Fonts, OFL) — latin subset ----
+   Fraunces, Syne and Instrument Sans ship as variable woff2, so one
+   file covers a weight range. Poppins is static per weight. */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("./assets/fonts/fraunces-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("./assets/fonts/fraunces-italic-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/poppins-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("./assets/fonts/poppins-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./assets/fonts/syne-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/instrumentsans-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/instrumentsans-italic.woff2") format("woff2");
+}
+
+/* ---- tokens ---- */
+
+:root {
+  /* palette is LAW — these six (+ offwhite surface) are exhaustive */
+  --color-cream: #f5efe0;
+  --color-yellow: #f5d547;
+  --color-terracotta: #d94f3d;
+  --color-lime: #b8d96e;
+  --color-plum: #2d1b33;
+  --color-sky: #8bbee8;
+  --color-offwhite: #fdfaf3;
+
+  /* type */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-accent: "Poppins", system-ui, sans-serif;
+  --font-accent-alt: "Syne", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+
+  /* depth system (DNA law): 2px plum border + 4px offset block.
+     no gradients, no soft/blur drop shadows anywhere. */
+  --border-plum: 2px solid var(--color-plum);
+  --shadow-offset: 4px 4px 0 var(--color-plum);
+  --shadow-offset-hover: 6px 6px 0 var(--color-plum);
+
+  /* radius */
+  --radius-button: 4px; /* squarer = more print-like */
+  --radius-card: 16px;
+  --radius-block: 20px;
+  --radius-tag: 999px;
+}
+
+/* ---- keyframes (biological easing, 200–400ms motion) ---- */
+
+@keyframes abrcFadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes abrcFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes abrcFadeUpSm {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes abrcScaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes abrcMarquee {
+  from { transform: translateX(0%); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes abrcBlobMorph {
+  0%, 100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+  33%      { border-radius: 40% 60% 45% 55% / 60% 40% 55% 45%; }
+  66%      { border-radius: 55% 45% 60% 40% / 45% 55% 50% 50%; }
+}
+@keyframes abrcMascotFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes abrcChipFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-10px) rotate(1deg); }
+}
+
+/* ---- animation utility classes ---- */
+
+.abrc-anim-fade-down  { animation: abrcFadeDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.abrc-anim-fade-up    { animation: abrcFadeUp   0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.abrc-anim-fade-up-sm { animation: abrcFadeUpSm 0.4s ease-out both; }
+.abrc-anim-scale-in   { animation: abrcScaleIn  0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ---- hover states (offset-block depth, never blur) ---- */
+
+.color-card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.color-card-hover:hover {
+  transform: translate(-2px, -4px);
+  box-shadow: var(--shadow-offset-hover) !important;
+}
+.pillar-card-hover { transition: transform 0.2s ease; }
+.pillar-card-hover:hover { transform: translateY(-8px); }
+.abrc-tool-card { transition: transform 0.2s ease; }
+.abrc-tool-card:hover { transform: translateX(6px); }
+
+/* ---- accessibility is part of the brand ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
