@@ -10,12 +10,30 @@ components (`.tsx`) plus the spec/rulebook documents that govern them. The thesi
 the whole project is that *every design decision ships with a citation* — so the "why"
 docs are first-class, not afterthoughts.
 
-**Target = standalone React, fully off Framer** (ruling 2026-07-17). The components no
-longer import `framer` or call `addPropertyControls`; they are plain React components that
-`import "./tokens.css"` and consume CSS variables. There is still **no build system,
-package manager, or test suite** in this folder yet — do not add a `package.json`,
-bundler, or test harness unless asked. The 3-tab spec build (see below) has **not** started;
-only the Phase-0 foundations refactor is done.
+**Target = standalone React, fully off Framer** (ruling 2026-07-17). This is now a
+**Vite + React + TypeScript app** (`npm run dev` / `build` / `preview`; `vite.config.ts`
+has `base: "/"` — it deploys standalone at a domain root). Layout:
+
+```
+index.html              vite entry (inline data-URI favicon; no external requests)
+src/main.tsx            createRoot + minimal body reset
+src/App.tsx             single-scroll composition of the 8 sections (phase-0
+                        verification harness; the 3-tab app replaces it later)
+src/tokens.css          ALL design tokens, @font-face, keyframes, hover/utility classes
+src/mascots.ts          mascot manifest — named exports + MASCOT_EXPRESSIONS map
+src/components/ABRC*.tsx  the 8 section components
+src/assets/fonts/       self-hosted woff2 (imported via url() in tokens.css)
+src/assets/mascots/     brain mascot SVGs (imported via mascots.ts)
+ABRCPage.tsx            RETIRED reference at repo root — intentionally outside
+                        tsconfig's include:["src"] so its dead framer import
+                        never breaks the build; delete after the 3-tab port
+```
+
+Assets go through **Vite's import pipeline under `src/assets/`, not `public/`** — hashed
+URLs, build-time path validation, dead-asset pruning. Don't add a `public/` dir for brand
+assets; only use it for files that must keep stable URLs. There is still **no test suite**;
+don't add one unless asked. The 3-tab spec build (see below) has **not** started; phase-0
+foundations + this scaffold are done.
 
 ## Source-of-truth hierarchy (read before changing any component)
 
@@ -59,10 +77,12 @@ Non-negotiable rules from the design DNA:
 ## Component conventions (standalone React — match these exactly)
 
 Every component file follows the same shape — replicate it for new components:
-- `import "./tokens.css";` at the top. **No `framer` import, no `addPropertyControls`.**
-  Shared design values come from `tokens.css` (CSS variables), not per-file constants;
-  `@keyframes`, `:hover`, and the `.abrc-anim-*` utility classes also live in `tokens.css`,
-  not in per-component injected `<style>` blocks.
+- `import "../tokens.css";` at the top (components live in `src/components/`).
+  **No `framer` import, no `addPropertyControls`.** Shared design values come from
+  `tokens.css` (CSS variables), not per-file constants; `@keyframes`, `:hover`, and the
+  `.abrc-anim-*` utility classes also live in `tokens.css`, not in per-component injected
+  `<style>` blocks. Images come from the `src/mascots.ts` manifest (e.g. the hero does
+  `import { main as MASCOT_SRC } from "../mascots";`) — never hardcoded URLs.
 - `export default function ComponentName(props: any)` and spread `...props.style` onto the
   root element (harmless carry-over; lets a parent pass layout styles).
 - **Styling is inline `style={{}}` objects that reference `var(--…)` tokens** (e.g.
@@ -93,12 +113,12 @@ These earlier discrepancies are now resolved in the section components:
 
 ## Known discrepancies still open (fix toward the docs, not away)
 
-- **The 3-tab spec is not built.** Section components still model the old single-page
-  portfolio (nav → hero → ticker → about → color → decisions → pillars → footer), not the
-  01/02/03 tab app in `ABRC-mockup-idea.txt`.
-- **`MASCOT_SRC` is empty** in `ABRCHero.tsx` (`/* will send this image separately */`) —
-  the real mascot image is pending. Save it under `assets/` when it arrives.
+- **The 3-tab spec is not built.** `src/App.tsx` composes the old single-page portfolio
+  (nav → hero → ticker → about → color → decisions → pillars → footer), not the
+  01/02/03 tab app in `ABRC-mockup-idea.txt`. It exists to visually verify phase-0.
 - Body type scale drifts slightly from the DNA's 22/17/14/12.
+- Mascot expression variants (`MASCOT_EXPRESSIONS` in `src/mascots.ts`) are wired but
+  unused — they're for Tab 01's mascot row (ROW-5) when it's built.
 
 ## When building the 3-tab spec (per ABRC-mockup-idea.txt + constitution)
 

@@ -1,4 +1,4 @@
-import "./tokens.css";
+import "../tokens.css";
 
 const TEXT =
   "✦ anti brain rot club · stop rotting, start living · neuro-informed design · every pixel has a citation · rot swaps · brainy tech · brain rest logs · learning in public · signal boost · ";

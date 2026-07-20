@@ -5,6 +5,9 @@
 .vscode/
 .idea/
 
-# node (none yet, but reserved for the future standalone build)
+# node
 node_modules/
 dist/
+
+# tooling artifacts
+.playwright-mcp/

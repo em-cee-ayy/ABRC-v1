@@ -1,6 +1,5 @@
-import "./tokens.css";
-
-const MASCOT_SRC = /* will send this image separately */ "";
+import "../tokens.css";
+import { main as MASCOT_SRC } from "../mascots";
 
 interface Chip {
   label: string;

@@ -1,4 +1,4 @@
-import "./tokens.css";
+import "../tokens.css";
 
 const NAV_LINKS = ["overview", "design system", "decisions", "brain lab"];
 

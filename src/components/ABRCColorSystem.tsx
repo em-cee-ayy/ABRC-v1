@@ -1,4 +1,4 @@
-import "./tokens.css";
+import "../tokens.css";
 
 interface ColorCard {
   name: string;

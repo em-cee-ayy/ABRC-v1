@@ -1,4 +1,4 @@
-import "./tokens.css";
+import "../tokens.css";
 
 const META = [
   { label: "role", value: "design engineer" },

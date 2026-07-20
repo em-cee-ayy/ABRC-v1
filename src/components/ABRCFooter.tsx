@@ -1,4 +1,4 @@
-import "./tokens.css";
+import "../tokens.css";
 
 export default function ABRCFooter(props: any) {
   return (
